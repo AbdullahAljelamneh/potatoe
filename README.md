@@ -1,9 +1,52 @@
 # potatoe
 
-A Claude Code skill: the main session plans, specs and reviews, while Sonnet subagents and Codex implement small chunks.
+A [Claude Code](https://claude.com/claude-code) skill for bigger tasks: one agent plans and reviews, others write the code.
+
+## How it works
+
+```
+You give a task
+      |
+Main session: reads the code, writes a spec for each small chunk
+      |
+Workers (Sonnet subagents + Codex): implement one chunk each
+      |
+Main session: reviews every diff, sends problems back
+      |
+Full tests and checks at the end, then it asks before committing
+```
+
+## Why
+
+- **Small chunks** are easier to get right and to review.
+- **The planner doesn't write production code**, so it reviews with some distance.
+- **Targeted tests along the way**, the full suite only at the end, to save time.
+- **You stay in control:** no commit or push without your OK.
 
 ## Install
 
-Copy `skills/potatoe` into `~/.claude/skills/`, then type `/potatoe <task>`.
+```sh
+git clone https://github.com/AbdullahAljelamneh/potatoe
+mkdir -p ~/.claude/skills
+cp -r potatoe/skills/potatoe ~/.claude/skills/
+```
 
-Codex CLI is used as an extra worker, and the skill mentions an `advisor` tool for review. Edit those lines if you don't have them.
+## Use
+
+```
+/potatoe add pagination to the users list
+```
+
+## Requirements
+
+- Claude Code
+- [Codex CLI](https://github.com/openai/codex) as an extra worker
+- An `advisor` tool, used as a second opinion before starting and before finishing
+
+No Codex or advisor? Delete those lines from `SKILL.md`.
+
+Several agents use more tokens than one, so for small edits just ask Claude directly.
+
+## License
+
+[MIT](LICENSE)
