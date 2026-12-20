@@ -20,6 +20,7 @@ Full tests and checks at the end, then it asks before committing
 
 - **Small chunks** are easier to get right and to review.
 - **The planner doesn't write production code**, so it reviews with some distance.
+- **Fewer comments:** workers skip comments that repeat the code and keep only the ones explaining a reason, limit or trap. Less noise, cleaner code.
 - **Targeted tests along the way**, the full suite only at the end, to save time.
 - **You stay in control:** no commit or push without your OK.
 
