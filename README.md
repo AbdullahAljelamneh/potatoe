@@ -25,6 +25,12 @@ Full tests and checks at the end, then it asks before committing
 - **You stay in control:** no commit or push without your OK.
 - **One final report:** a plain-words summary, a short technical one, PR Lens diagrams with labelled arrows, a ready-to-send message for the front end, and one-line summaries on every new test.
 
+## The final report
+
+When the work is done, the skill gives you one page like this (example with an invented feature): a plain-words summary, a short technical one, architecture and data-flow diagrams from [PR Lens](https://github.com/coldteadotai/pr-lens) with every arrow labelled, a ready-to-send message for the front end, and the decisions left for you.
+
+![Example final report](docs/report-example.png)
+
 ## Install
 
 ```sh
