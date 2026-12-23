@@ -23,7 +23,7 @@ Full tests and checks at the end, then it asks before committing
 - **Fewer comments:** workers skip comments that repeat the code and keep only the ones explaining a reason, limit or trap. Less noise, cleaner code.
 - **Targeted tests along the way**, the full suite only at the end, to save time.
 - **You stay in control:** no commit or push without your OK.
-- **One final report:** a plain-words summary, a short technical one, PR Lens diagrams with labelled arrows, a ready-to-send message for the front end, and one-line summaries on every new test.
+- **One report, opened for you:** at the end and whenever you ask to commit: a plain-words summary, a short technical one, PR Lens diagrams with labelled arrows, a ready-to-send message for the front end, the test summary and the PR descriptions, all on one page.
 
 ## The final report
 

@@ -24,9 +24,12 @@ Carry out this task the "potatoe" way: $ARGUMENTS
 5. **Explain in plain words:** what each chunk did, what was tested, anything skipped or failing.
 6. **Commits and pushes:** tell the user the files and a very short message first and wait for their OK. Never add a Co-Authored-By
    Claude line or "Generated with Claude Code" text. Run the project's build check before any push or PR.
-7. **Final report.** When the work is done, give one report page (a local HTML file, not uploaded anywhere unless the user says so):
+7. **Final report: one page with everything.** When the work is done, **and every time the user asks to commit anything**, give one
+   report (a local HTML file, not uploaded anywhere unless the user says so) and **open it yourself**; never wait to be asked
+   where it is. Test summary and PR descriptions go inside this page, not in separate files.
    - **Two summaries:** one in plain words that a non-technical reader understands (the purpose), and one short technical summary (a few lines or bullets).
    - **Diagrams:** the architecture and the data flow, drawn with [PR Lens](https://github.com/coldteadotai/pr-lens) (`npx skills add coldteadotai/pr-lens`; render locally, do not push a canvas unless the user agrees). Label every arrow with what it does ("reads from", "writes to"), and explain the diagram in a few numbered steps.
    - **For the front end:** only if something changed for them (a new or changed API, a flag, a removed field). Write the exact message to send, two or three short lines: what is ready, the route, anything they must do. If nothing changed for them, say so in one line.
    - **Open decisions** for the user, each with a one-line recommendation.
-   - **Tests:** every new test gets a one-line docstring saying what it checks, and a test summary file lists what each test file checks, how it plays out and what it does not cover.
+   - **Tests:** every new test gets a one-line docstring saying what it checks. The report has a test section: what each test file checks, how it plays out, what it does not cover, and which tests ran with their result.
+   - **PR descriptions:** the text to paste for each PR, when there are PRs.
