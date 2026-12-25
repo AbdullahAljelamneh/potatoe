@@ -22,9 +22,12 @@ Carry out this task the "potatoe" way: $ARGUMENTS
    (new/changed tests + type/lint/format checks on touched files), in the background while the next chunk is being implemented.
    Only at the very end run every check (full test suites + all repo gates), then consult the advisor.
 5. **Explain in plain words:** what each chunk did, what was tested, anything skipped or failing.
-6. **Commits and pushes:** tell the user the files and a very short message first and wait for their OK. Never add a Co-Authored-By
+6. **Senior potato gate:** before proposing any commit or push, run the `senior-potato` skill on the work. The user reads the code from
+   a reading map, explains it in his own words, and a simulated senior engineer asks a few questions that adapt to his level (one try each).
+   Do not explain the "why" first; that would give the answer away. He can type "skip" to bypass it.
+7. **Commits and pushes:** tell the user the files and a very short message first and wait for their OK. Never add a Co-Authored-By
    Claude line or "Generated with Claude Code" text. Run the project's build check before any push or PR.
-7. **Final report: one page with everything.** When the work is done, **and every time the user asks to commit anything**, give one
+8. **Final report: one page with everything.** When the work is done, **and every time the user asks to commit anything**, give one
    report (a local HTML file, not uploaded anywhere unless the user says so) and **open it yourself**; never wait to be asked
    where it is. Test summary and PR descriptions go inside this page, not in separate files.
    - **Two summaries:** one in plain words that a non-technical reader understands (the purpose), and one short technical summary (a few lines or bullets).
