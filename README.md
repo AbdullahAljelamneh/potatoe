@@ -41,6 +41,8 @@ You give a task
       |
 Main session: reads the code, writes a spec for each small chunk
       |
+Potato task: you get one small piece to code, the rest carries on
+      |
 Workers (Sonnet subagents + Codex): implement one chunk each
       |
 Main session: reviews every diff, sends problems back
@@ -59,7 +61,7 @@ Final report opens, and it asks before committing
 - **Fewer comments:** workers skip comments that repeat the code and keep only the ones explaining a reason, limit or trap.
 - **Targeted tests along the way**, the full suite only at the end, to save time.
 - **You stay in control:** no commit or push without your OK.
-- **You learn from it:** you explain the change yourself before it is committed.
+- **You learn from it:** you code one small piece yourself, and explain the whole change before it is committed.
 - **One report** at the end, opened for you, instead of details scattered through the chat.
 
 ## The final report
@@ -75,6 +77,17 @@ When the work is done, and whenever you ask to commit, you get one local HTML pa
 An example report, for an invented feature:
 
 ![Example final report](docs/report-example.png)
+
+## Potato task: code a small piece yourself
+
+At the start, `/potatoe` gives you one small, real piece of the plan, like a teammate would. You get a snippet with a gap, never a blank page.
+
+1. **It starts easy:** the first one can be as simple as turning a string into an integer. Each task you get right makes the next one a step harder.
+2. **Nobody waits:** the other work carries on as if your piece already works.
+3. **Say "done" and it gets reviewed**, including your comments on how you thought about it. If it's wrong, you get one hint and one more try.
+   Still wrong? It gets fixed and explained, and the next task is easier.
+
+Type `skip` and a worker writes it instead.
 
 ## Senior potato: learn from every change
 
