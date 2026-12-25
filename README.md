@@ -72,7 +72,7 @@ When the work is done, and whenever you ask to commit, you get one local HTML pa
 - the decisions left for you
 - what the tests cover and their results, and the PR descriptions
 
-Part of an example report, for an invented feature:
+An example report, for an invented feature:
 
 ![Example final report](docs/report-example.png)
 
