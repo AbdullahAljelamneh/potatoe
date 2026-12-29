@@ -51,3 +51,10 @@ Carry out this task the "potatoe" way: $ARGUMENTS
    - **Open decisions** for the user, each with a one-line recommendation.
    - **Tests:** every new test gets a one-line docstring saying what it checks. The report has a test section: what each test file checks, how it plays out, what it does not cover, and which tests ran with their result.
    - **PR descriptions:** the text to paste for each PR, when there are PRs.
+10. **Fresh context at 45%.** After each chunk or big step, the parent estimates how much of its context window is used. At about 45% or more
+    (or if it cannot tell and the session has been big), and before starting the next chunk:
+    - Refresh the project's `HANDOFF.md` (the `zerg-it` steps if that skill is installed): the true state, the plan's remaining chunks, what
+      workers are still doing, anything waiting on the user's OK. No secrets, and no commit because of this step.
+    - Carry on without waiting: hand the remaining work to a **new agent** with a fresh context that starts from the handoff, keeps these
+      rules, and reports back briefly. Approvals do not pass to it: commits, pushes, deploys and anything costing money still go to the user.
+    - If no such agent can be started, or the user would rather have a clean chat, tell them to type `/clear`. Claude cannot run it itself.

@@ -62,6 +62,7 @@ Final report opens, and it asks before committing
 - **Targeted tests along the way**, the full suite only at the end, to save time.
 - **You stay in control:** no commit or push without your OK.
 - **You learn from it:** you code one small piece yourself, and explain the whole change before it is committed.
+- **A fresh context at 45%:** it writes a handoff file and passes the rest to a new agent, or asks you to type `/clear`.
 - **One report** at the end, opened for you, instead of details scattered through the chat.
 
 ## The final report
