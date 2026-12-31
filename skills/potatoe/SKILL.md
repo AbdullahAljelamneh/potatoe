@@ -8,7 +8,7 @@ Carry out this task the "potatoe" way: $ARGUMENTS
 
 1. **Parent = planner + reviewer.** The main session (the higher model, at high effort) does not write the production code itself.
    It reads the plan and the real code, writes a detailed spec for each small chunk (files, signatures, behaviour, error cases,
-   tests, project rules), and reviews every diff. If an `advisor` tool is available, it consults it before starting and before
+   the specific behaviour to test, project rules), and reviews every diff. If an `advisor` tool is available, it consults it before starting and before
    declaring done; otherwise it skips that.
 2. **Potato task: the user codes one small real piece.** Once the plan is ready, take one small, low-risk piece out of it and give it to the user, like
    a teammate would. It is real code the change needs, not an exercise. Never pick security, data deletion or migrations.
@@ -36,6 +36,11 @@ Carry out this task the "potatoe" way: $ARGUMENTS
 5. **Save time on testing.** Do NOT run the full suite after every small chunk. Every couple of chunks, run the targeted tests
    (new/changed tests + type/lint/format checks on touched files), in the background while the next chunk is being implemented.
    Only at the very end run every check (full test suites + all repo gates), then consult the advisor if there is one.
+   **Fewer, sharper tests:** the spec names the exact behaviour to test; default to 1-3 tests per changed function or endpoint, never
+   one per branch or edge case unless the spec says so. No test that can't fail: no asserting a mock returns what it was told to
+   return, no re-deriving the expected value from the same logic under test, no snapshot that only locks in current output. If an
+   existing test already covers the behaviour, extend it instead of adding a new one. A chunk that is implementation-only (the spec
+   doesn't ask for tests) gets none, and the worker says so in its report instead of adding some anyway.
 6. **Explain in plain words:** what each chunk did, what was tested, anything skipped or failing.
 7. **Senior potato gate:** before proposing any commit or push, run the `senior-potato` skill on the work (skip this step if it is not installed). The user reads the code from
    a reading map, explains it in their own words, and a simulated senior engineer asks a few questions that adapt to their level (one try each).
