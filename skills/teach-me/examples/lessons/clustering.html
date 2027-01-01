@@ -103,6 +103,32 @@ button.check:hover { opacity: 0.9; }
 }
 .mastered.show { display: block; }
 a { color: var(--accent); }
+.diagram {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.8rem;
+  margin: 0.9rem 0 1.1rem;
+  text-align: center;
+}
+.diagram svg { display: block; margin: 0 auto; }
+.watch {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.9rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+}
+.watch:hover { border-color: var(--accent); }
+.watch img { width: 140px; height: 79px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.watch .meta { font-size: 0.88rem; }
+.watch .meta .title { font-weight: 600; margin-bottom: 0.2rem; }
+.watch .meta .channel { color: var(--muted); }
+.watch .meta .cta { color: var(--accent); font-size: 0.8rem; margin-top: 0.3rem; }
 footer {
   max-width: 700px;
   margin: 0 auto;
@@ -125,6 +151,7 @@ footer {
     <span class="done-tag" id="done-0" style="display:none">Passed</span>
     <h2>Clustering, for a five-year-old</h2>
     <p>Imagine dumping a box of mixed buttons onto a table and being asked to group the similar ones together &mdash; no one hands you labels, you just naturally put the round ones in one pile, the square ones in another, the tiny ones in a third, because buttons that look alike end up near each other once you start sorting. Clustering is a machine teaching itself to do exactly that with data instead of buttons: given a bunch of unlabeled points, it groups the ones that are &ldquo;close&rdquo; to each other into clusters, without ever being told what the &ldquo;correct&rdquo; groups are supposed to be.</p>
+    <div class="diagram"><svg viewBox="0 0 650 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" style="max-width:650px"><circle cx="60" cy="50" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="80" cy="65" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="55" cy="80" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="95" cy="55" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="70" cy="90" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="110" cy="70" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="65" cy="105" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="240" cy="55" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="260" cy="70" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="235" cy="90" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="275" cy="60" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="250" cy="100" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="290" cy="80" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="245" cy="115" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="150" cy="150" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="170" cy="165" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="145" cy="180" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="185" cy="155" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="160" cy="190" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="200" cy="170" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="155" cy="205" r="6" fill="#9a9892" stroke="#1c1c1a" stroke-width="0.5"/><path d="M315 120 L335 120" stroke="#1c1c1a" stroke-width="2"/><path d="M331 114 L340 120 L331 126 Z" fill="#1c1c1a"/><circle cx="400" cy="50" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="420" cy="65" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="395" cy="80" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="435" cy="55" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="410" cy="90" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="450" cy="70" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="405" cy="105" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="580" cy="55" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="600" cy="70" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="575" cy="90" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="615" cy="60" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="590" cy="100" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="630" cy="80" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="585" cy="115" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="490" cy="150" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="510" cy="165" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="485" cy="180" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="525" cy="155" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="500" cy="190" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="540" cy="170" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="495" cy="205" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><text x="110" y="235" text-anchor="middle" font-size="13" fill="#1c1c1a">no labels</text><text x="450" y="235" text-anchor="middle" font-size="13" fill="#1c1c1a">grouped by how close they are</text></svg></div>
     <div class="quiz">
       <p class="question">What makes clustering different from ML where you train on labeled examples (like spam vs. not-spam)?</p>
       <div class="options"><label><input type="radio" name="q0" value="0"> Clustering needs far more data</label>
@@ -141,6 +168,7 @@ footer {
     <span class="done-tag" id="done-1" style="display:none">Passed</span>
     <h2>How it actually works</h2>
     <p>The most common algorithm, <b>k-means</b>: (1) pick a number of clusters k, (2) drop k random &ldquo;center&rdquo; points into the data, (3) assign every point to its nearest center, (4) move each center to the average position of the points now assigned to it, (5) repeat 3&ndash;4 until the centers stop moving much. &ldquo;Distance&rdquo; is usually plain Euclidean distance once your features are on comparable scales &mdash; which is why you almost always standardize features first: a feature measured in the thousands would otherwise dominate one measured in single digits. Other common approaches: <b>hierarchical clustering</b> (build a tree of merges, useful when you don't want to commit to a fixed k upfront) and <b>DBSCAN</b> (groups by density, and naturally marks sparse points as noise instead of forcing them into a cluster).</p>
+    <div class="diagram"><svg viewBox="0 0 340 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" style="max-width:340px"><circle cx="60" cy="50" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="80" cy="65" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="55" cy="80" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="95" cy="55" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="70" cy="90" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="110" cy="70" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="65" cy="105" r="6" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="240" cy="55" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="260" cy="70" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="235" cy="90" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="275" cy="60" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="250" cy="100" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="290" cy="80" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="245" cy="115" r="6" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="150" cy="150" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="170" cy="165" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="145" cy="180" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="185" cy="155" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="160" cy="190" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="200" cy="170" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="155" cy="205" r="6" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="75" cy="72" r="45" fill="none" stroke="#3a6b5c" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="258" cy="78" r="45" fill="none" stroke="#b5823f" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="169" cy="174" r="45" fill="none" stroke="#6b5a9e" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M67 64 L83 80 M67 80 L83 64" stroke="#1c1c1a" stroke-width="3"/><path d="M250 70 L266 86 M250 86 L266 70" stroke="#1c1c1a" stroke-width="3"/><path d="M161 166 L177 182 M161 182 L177 166" stroke="#1c1c1a" stroke-width="3"/><text x="170" y="228" text-anchor="middle" font-size="12" fill="#1c1c1a">&#10006; = center; points join the nearest one</text><text x="170" y="244" text-anchor="middle" font-size="12" fill="#1c1c1a">center moves to the average, repeat</text></svg></div>
     <div class="quiz">
       <p class="question">Why do you usually scale/standardize your features before running k-means?</p>
       <div class="options"><label><input type="radio" name="q1" value="0"> It makes the algorithm run in parallel</label>
@@ -157,6 +185,7 @@ footer {
     <span class="done-tag" id="done-2" style="display:none">Passed</span>
     <h2>Where it bites</h2>
     <p>k-means has real blind spots: you have to choose k upfront (common fixes: the elbow method on within-cluster variance, or the silhouette score), it assumes clusters are roughly round and similarly sized, so it does badly on elongated or very different-sized groups, and a bad random center initialization can land it in a poor local optimum &mdash; which is why real implementations restart it several times with different seeds and keep the best run. It's also sensitive to outliers, since one far-off point pulls its assigned center away from everyone else. And because there's no ground truth, &ldquo;is this clustering good?&rdquo; is itself fuzzy &mdash; you lean on metrics like silhouette score, or whether the groups make sense to a domain expert, rather than an accuracy number.</p>
+    <div class="diagram"><svg viewBox="0 0 400 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" style="max-width:400px"><circle cx="30" cy="40" r="7" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="45" cy="45" r="7" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="60" cy="52" r="7" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="75" cy="60" r="7" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="90" cy="68" r="7" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="105" cy="76" r="7" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="30" cy="130" r="7" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="45" cy="125" r="7" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="60" cy="118" r="7" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="75" cy="110" r="7" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="90" cy="102" r="7" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="105" cy="94" r="7" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="230" cy="40" r="7" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="245" cy="45" r="7" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="260" cy="52" r="7" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="275" cy="60" r="7" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="290" cy="68" r="7" fill="#3a6b5c" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="305" cy="76" r="7" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="230" cy="130" r="7" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="245" cy="125" r="7" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="260" cy="118" r="7" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="275" cy="110" r="7" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="290" cy="102" r="7" fill="#b5823f" stroke="#1c1c1a" stroke-width="0.5"/><circle cx="305" cy="94" r="7" fill="#6b5a9e" stroke="#1c1c1a" stroke-width="0.5"/><text x="70" y="160" text-anchor="middle" font-size="12" fill="#1c1c1a">true shape: two arcs</text><text x="270" y="160" text-anchor="middle" font-size="12" fill="#a23b2e">k-means: round slices</text></svg></div>
     <div class="quiz">
       <p class="question">Which of these is a genuine weakness of plain k-means?</p>
       <div class="options"><label><input type="radio" name="q2" value="0"> It cannot be used on more than 2 features</label>
@@ -168,8 +197,17 @@ footer {
     </div>
   </section>
   <div class="mastered" id="mastered">Mastered &mdash; all 3 levels passed on 2027-01-01</div>
+
+  <a class="watch" href="https://www.youtube.com/watch?v=4b5d3muPQmA" target="_blank" rel="noopener">
+    <img src="https://img.youtube.com/vi/4b5d3muPQmA/hqdefault.jpg" alt="">
+    <div class="meta">
+      <div class="title">StatQuest: K-means clustering</div>
+      <div class="channel">StatQuest with Josh Starmer</div>
+      <div class="cta">Watch on YouTube &#8599;</div>
+    </div>
+  </a>
 </main>
-<footer>Self-contained page. No network calls, no tracking, nothing sent anywhere.</footer>
+<footer>Self-contained page &mdash; nothing saved or sent anywhere, except the thumbnail/link above, which loads from YouTube only if you open it.</footer>
 <script>
 const ANSWERS = {"0": 1, "1": 1, "2": 2};
 const WHY = {"0": "clustering is unsupervised \u2014 there's no \u201ccorrect answer\u201d in the data to learn from, only similarity.", "1": "distance is computed across all features together, so one oversized feature would drown out the rest.", "2": "k-means partitions space by distance to a center, which favors round, evenly-sized blobs over elongated or uneven shapes."};

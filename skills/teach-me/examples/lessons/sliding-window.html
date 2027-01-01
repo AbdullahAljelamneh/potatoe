@@ -103,6 +103,32 @@ button.check:hover { opacity: 0.9; }
 }
 .mastered.show { display: block; }
 a { color: var(--accent); }
+.diagram {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.8rem;
+  margin: 0.9rem 0 1.1rem;
+  text-align: center;
+}
+.diagram svg { display: block; margin: 0 auto; }
+.watch {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.9rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+}
+.watch:hover { border-color: var(--accent); }
+.watch img { width: 140px; height: 79px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.watch .meta { font-size: 0.88rem; }
+.watch .meta .title { font-weight: 600; margin-bottom: 0.2rem; }
+.watch .meta .channel { color: var(--muted); }
+.watch .meta .cta { color: var(--accent); font-size: 0.8rem; margin-top: 0.3rem; }
 footer {
   max-width: 700px;
   margin: 0 auto;
@@ -125,6 +151,7 @@ footer {
     <span class="done-tag" id="done-0" style="display:none">Passed</span>
     <h2>Sliding window, for a five-year-old</h2>
     <p>Imagine reading a strip of numbers through a little cardboard window that only shows 3 numbers at a time. To check the next group of 3, you don't grab a new window and recount everything &mdash; you just slide the window one step right: drop the number that fell off the left edge, add the one now visible on the right. That's the whole trick behind &ldquo;sliding window&rdquo;: instead of re-scanning a chunk of data from scratch every time, you keep a running answer and just update it as the window moves, which is far faster when you're checking many overlapping chunks.</p>
+    <div class="diagram"><svg viewBox="0 0 442 170" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" style="max-width:442px"><rect x="10" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="35.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">5</text><rect x="72" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="97.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">7</text><rect x="134" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="159.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">1</text><rect x="196" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="221.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">4</text><rect x="258" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="283.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">3</text><rect x="320" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="345.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">6</text><rect x="382" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="407.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">2</text><rect x="4" y="40" width="186" height="62" rx="10" fill="none" stroke="#3a6b5c" stroke-width="3"/><rect x="66" y="40" width="186" height="62" rx="10" fill="none" stroke="#3a6b5c" stroke-width="3" stroke-dasharray="6 5"/><text x="35" y="34" text-anchor="middle" font-size="13" fill="#a23b2e">drops</text><text x="35" y="110" text-anchor="middle" font-size="12" fill="#a23b2e">&#8595;</text><text x="230" y="34" text-anchor="middle" font-size="13" fill="#3a6b5c">joins</text><text x="230" y="110" text-anchor="middle" font-size="12" fill="#3a6b5c">&#8595;</text><text x="221.0" y="150" text-anchor="middle" font-size="12" fill="#1c1c1a">window slides right: sum 13 &#8594; 12</text></svg></div>
     <div class="quiz">
       <p class="question">You&#x27;re checking every 3 consecutive numbers in a list for the largest sum. Why is sliding the window faster than checking each group of 3 separately?</p>
       <div class="options"><label><input type="radio" name="q0" value="0"> It sorts the numbers first</label>
@@ -141,6 +168,7 @@ footer {
     <span class="done-tag" id="done-1" style="display:none">Passed</span>
     <h2>How it actually works</h2>
     <p>Keep two pointers (or one pointer plus a fixed width) marking the window's start and end, plus a running value you're tracking &mdash; a sum, a count, a max. <b>Fixed-size window</b>: slide right one element at a time, add what's entering, subtract what's leaving, update the running value &mdash; O(1) per step instead of O(k) for a window of size k:<br><code>window_sum = sum(nums[:k])<br>best = window_sum<br>for i in range(k, len(nums)):<br>&nbsp;&nbsp;window_sum += nums[i] - nums[i-k]<br>&nbsp;&nbsp;best = max(best, window_sum)</code><br><b>Variable-size window</b> (the usual interview flavor): grow the right edge until some condition breaks (sum too big, a duplicate shows up), then shrink from the left until it holds again, tracking the best window seen. Total work either way: O(n) instead of O(n&times;k).</p>
+    <div class="diagram"><svg viewBox="0 0 442 170" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" style="max-width:442px"><rect x="10" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="35.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">a</text><rect x="72" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="97.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">b</text><rect x="134" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="159.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">c</text><rect x="196" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="221.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">a</text><rect x="258" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="283.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">d</text><rect x="320" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="345.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">b</text><rect x="382" y="46" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="407.0" y="77.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">e</text><rect x="66" y="40" width="310" height="62" rx="10" fill="none" stroke="#3a6b5c" stroke-width="3"/><text x="72" y="30" text-anchor="middle" font-size="13" fill="#3a6b5c">L</text><path d="M72 34 L72 40" stroke="#3a6b5c" stroke-width="2"/><text x="382" y="30" text-anchor="middle" font-size="13" fill="#3a6b5c">R</text><path d="M382 34 L382 40" stroke="#3a6b5c" stroke-width="2"/><text x="221.0" y="150" text-anchor="middle" font-size="12" fill="#1c1c1a">grow R; on a repeat, shrink L</text></svg></div>
     <div class="quiz">
       <p class="question">In the variable-size version, when do you shrink the window from the left?</p>
       <div class="options"><label><input type="radio" name="q1" value="0"> After every single step, no matter what</label>
@@ -157,6 +185,7 @@ footer {
     <span class="done-tag" id="done-2" style="display:none">Passed</span>
     <h2>Where it bites</h2>
     <p>Sliding window only pays off when the condition you're tracking is <i>monotonic</i> in a useful way &mdash; growing the window only ever helps or only ever hurts, so a shrunk window never needs re-checking from scratch. If the relationship is chaotic (say, the product of a window that can contain zeros or negatives), shrinking and growing stop being cheap and the trick falls apart. It's also easy to get the invariant wrong &mdash; forgetting to update the running value when the left pointer moves, or shrinking one step too far. And it only beats brute force when windows <i>overlap</i>; checking disjoint chunks leaves nothing to reuse. The classic interview tell: &ldquo;contiguous subarray&rdquo; or &ldquo;substring&rdquo; plus &ldquo;at most/exactly K&rdquo; is very likely sliding window; &ldquo;any subset&rdquo; or &ldquo;any order&rdquo; usually isn't &mdash; there's no window to slide.</p>
+    <div class="diagram"><svg viewBox="0 0 442 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" style="max-width:442px"><rect x="10" y="30" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="35.0" y="61.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">5</text><rect x="72" y="30" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="97.0" y="61.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">7</text><rect x="134" y="30" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="159.0" y="61.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">1</text><rect x="196" y="30" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="221.0" y="61.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">4</text><rect x="258" y="30" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="283.0" y="61.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">3</text><rect x="320" y="30" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="345.0" y="61.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">6</text><rect x="382" y="30" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="407.0" y="61.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">2</text><rect x="4" y="24" width="186" height="62" rx="10" fill="none" stroke="#3a6b5c" stroke-width="3"/><rect x="66" y="24" width="186" height="62" rx="10" fill="none" stroke="#3a6b5c" stroke-width="3" stroke-dasharray="6 5"/><rect x="10" y="130" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="35.0" y="161.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">5</text><rect x="72" y="130" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="97.0" y="161.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">7</text><rect x="134" y="130" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="159.0" y="161.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">1</text><rect x="196" y="130" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="221.0" y="161.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">4</text><rect x="258" y="130" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="283.0" y="161.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">3</text><rect x="320" y="130" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="345.0" y="161.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">6</text><rect x="382" y="130" width="50" height="50" rx="6" fill="#ffffff" stroke="#cfcdc5" stroke-width="2"/><text x="407.0" y="161.0" text-anchor="middle" font-size="18" font-family="monospace" fill="#1c1c1a">2</text><rect x="4" y="124" width="186" height="62" rx="10" fill="none" stroke="#3a6b5c" stroke-width="3"/><rect x="190" y="124" width="186" height="62" rx="10" fill="none" stroke="#3a6b5c" stroke-width="3" stroke-dasharray="6 5"/><text x="10" y="16" font-size="13" fill="#3a6b5c">overlapping: windows share work, reuse pays off</text><text x="10" y="116" font-size="13" fill="#a23b2e">disjoint: nothing to carry over between them</text></svg></div>
     <div class="quiz">
       <p class="question">Which problem phrasing is the best match for sliding window?</p>
       <div class="options"><label><input type="radio" name="q2" value="0"> Find any subset of the array that sums to a target</label>
@@ -168,8 +197,17 @@ footer {
     </div>
   </section>
   <div class="mastered" id="mastered">Mastered &mdash; all 3 levels passed on 2027-01-01</div>
+
+  <a class="watch" href="https://www.youtube.com/watch?v=jM2dhDPYMQM" target="_blank" rel="noopener">
+    <img src="https://img.youtube.com/vi/jM2dhDPYMQM/hqdefault.jpg" alt="">
+    <div class="meta">
+      <div class="title">Sliding Window Technique + 4 Questions (Algorithms Series)</div>
+      <div class="channel">QuanticDev</div>
+      <div class="cta">Watch on YouTube &#8599;</div>
+    </div>
+  </a>
 </main>
-<footer>Self-contained page. No network calls, no tracking, nothing sent anywhere.</footer>
+<footer>Self-contained page &mdash; nothing saved or sent anywhere, except the thumbnail/link above, which loads from YouTube only if you open it.</footer>
 <script>
 const ANSWERS = {"0": 1, "1": 2, "2": 1};
 const WHY = {"0": "you carry the sum forward and just add/remove one element, instead of re-summing the whole window.", "1": "shrinking is a response to the window becoming invalid, not a fixed schedule.", "2": "\u201csubstring\u201d means contiguous, and \u201cat most 2\u201d is exactly the kind of condition a window grows/shrinks against."};

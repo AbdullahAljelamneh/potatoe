@@ -109,10 +109,12 @@ It never commits or pushes. Don't want it? Leave it out when you install, and `/
 `teach-me` is for the things you keep re-Googling and still don't quite get (sliding window, clustering, whatever). `/teach-me <topic>` writes you a short lesson page - no server, no API key, no extra cost beyond the conversation, since Claude writes the explanations and quiz itself.
 
 1. **Three levels, one page:** ELI5 -> how it actually works -> where it bites. Each level is short on purpose.
-2. **One question per level.** Answer it right in the page to unlock the next level; answer wrong and it just shows you why, no penalty.
-3. **A local dashboard:** every topic you've run lives in `~/.claude/teach-me/index.html`, most recent first, so you can see what you've covered without digging through chat history.
+2. **A small diagram per level** - whatever actually shows the idea (a sliding array window, points snapping into clusters), not decoration.
+3. **One question per level.** Answer it right in the page to unlock the next level; answer wrong and it just shows you why, no penalty.
+4. **One further-watching video**, if a good one exists - a real, searched-for explainer, never a guessed link.
+5. **A local dashboard:** every topic you've run lives in `~/.claude/teach-me/index.html`, most recent first, so you can see what you've covered without digging through chat history.
 
-Everything lives at `~/.claude/teach-me/` on your machine - nothing is hosted or pushed anywhere. Two seeded examples (`sliding-window`, `clustering`) are in [`skills/teach-me/examples/`](skills/teach-me/examples/index.html) - download that folder and open `index.html` to try it before running it yourself.
+Everything lives at `~/.claude/teach-me/` on your machine - nothing is hosted or pushed anywhere. The one exception is the video thumbnail/link, which only talks to YouTube if you open it. Two seeded examples (`sliding-window`, `clustering`) are in [`skills/teach-me/examples/`](skills/teach-me/examples/index.html) - download that folder and open `index.html` to try it before running it yourself.
 
 ## License
 

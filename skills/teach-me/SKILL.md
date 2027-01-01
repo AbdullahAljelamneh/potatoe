@@ -27,14 +27,19 @@ Never pad these to look thorough - cut anything that isn't doing work. If you ca
 
 For each level, write exactly **one** multiple-choice question (4 options, 1 correct) that checks the thing just explained, not trivia or wording from the text. Write a one-line explanation for why the right answer is right, shown after they answer either way.
 
+For each level, also draw one small inline SVG diagram of the concept that level just explained (an array with a window highlighted and sliding, two pointers on a line, points colored into clusters, a centroid moving - whatever actually shows the idea for this topic). Flat shapes only, no gradients/shadows/emoji, same palette as the page (Step 2). Keep every on-diagram label short enough to fit the diagram's width - before finalizing, roughly check `len(label) * font_size * 0.6` against the available space either side of its anchor, and shorten the label (never shrink the font below ~11px) if it would overflow. A diagram that doesn't add anything beyond the text is skippable for that level - don't force one in.
+
+Once, for the whole topic (not per level): if a web-search tool is available in this session, search for one well-regarded, on-topic explainer video (prefer an established channel on the exact concept) and note its real YouTube video ID, title and channel - never invent an ID or guess one from memory. If no search tool is available, or nothing good turns up, skip the video section entirely rather than fabricate one.
+
 ## Step 2: build the page
 
 Write one self-contained HTML file (inline CSS + vanilla JS, no external requests, no frameworks, no build step) with:
 
 - A short header: the topic, today's date.
 - Level 1 open and visible. Levels 2 and 3 present in the DOM but visually locked/collapsed until the level before them is answered correctly.
-- Each level: its explanation, then its question as radio buttons + a "Check" button. Checking runs client-side JS only - no network call, no grading by anyone else. Wrong answer: show the one-line explanation and let them pick again, no penalty, this is learning, not a test. Right answer: show the explanation, mark the level done, unlock the next one.
+- Each level: its explanation, its diagram (if any), then its question as radio buttons + a "Check" button. Checking runs client-side JS only - no network call, no grading by anyone else. Wrong answer: show the one-line explanation and let them pick again, no penalty, this is learning, not a test. Right answer: show the explanation, mark the level done, unlock the next one.
 - After level 3 is passed: a small "mastered" banner with the date.
+- If you found a video (Step 1), one "further watching" card below the mastered banner: a thumbnail (`https://img.youtube.com/vi/<id>/hqdefault.jpg`), the real title and channel, linking out to `https://www.youtube.com/watch?v=<id>` in a new tab. This is the only thing on the page that touches the network, and only if the user clicks it - say so in the footer.
 - Styling: plain and easy to read - neutral background, one accent color, generous line-height, system font stack. Avoid the cliche AI-generated look (no purple/blue gradients, no glassmorphism, no emoji-as-icons). It should look like a clean personal tool, not a marketing page.
 
 Save it to `~/.claude/teach-me/lessons/<slug>.html`.
