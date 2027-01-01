@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach me: Clustering</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --card: #ffffff;
+  --ink: #1c1c1a;
+  --muted: #6b6b66;
+  --line: #e4e2dc;
+  --accent: #3a6b5c;
+  --accent-ink: #ffffff;
+  --wrong: #a23b2e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+}
+header {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 0.5rem;
+}
+header h1 { margin: 0 0 0.2rem; font-size: 1.7rem; }
+header .sub { color: var(--muted); font-size: 0.9rem; }
+main { max-width: 700px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+.level {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.2rem;
+  transition: opacity 0.2s ease;
+}
+.level[data-state="locked"] {
+  opacity: 0.45;
+  pointer-events: none;
+  filter: grayscale(0.3);
+}
+.level-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.level h2 { margin: 0 0 0.7rem; font-size: 1.15rem; }
+.level p { margin: 0 0 0.9rem; }
+.quiz {
+  border-top: 1px dashed var(--line);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+.question { font-weight: 600; margin-bottom: 0.7rem; }
+.options label {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.options label:hover { border-color: var(--accent); }
+.options input { margin-right: 0.5rem; }
+button.check {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 0.3rem;
+}
+button.check:hover { opacity: 0.9; }
+.feedback { margin-top: 0.7rem; font-size: 0.9rem; display: none; }
+.feedback.right { color: var(--accent); display: block; }
+.feedback.wrong { color: var(--wrong); display: block; }
+.done-tag {
+  float: right;
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.mastered {
+  text-align: center;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+  display: none;
+}
+.mastered.show { display: block; }
+a { color: var(--accent); }
+footer {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="sub"><a href="../index.html">&larr; all topics</a></div>
+  <h1>Clustering</h1>
+  <div class="sub">Generated 2027-01-01 &middot; one question per level, no penalty for a wrong guess</div>
+</header>
+<main>
+
+  <section class="level" id="level-0" data-state="open">
+    <span class="level-tag">Level 1 / 3 &middot; ELI5</span>
+    <span class="done-tag" id="done-0" style="display:none">Passed</span>
+    <h2>Clustering, for a five-year-old</h2>
+    <p>Imagine dumping a box of mixed buttons onto a table and being asked to group the similar ones together &mdash; no one hands you labels, you just naturally put the round ones in one pile, the square ones in another, the tiny ones in a third, because buttons that look alike end up near each other once you start sorting. Clustering is a machine teaching itself to do exactly that with data instead of buttons: given a bunch of unlabeled points, it groups the ones that are &ldquo;close&rdquo; to each other into clusters, without ever being told what the &ldquo;correct&rdquo; groups are supposed to be.</p>
+    <div class="quiz">
+      <p class="question">What makes clustering different from ML where you train on labeled examples (like spam vs. not-spam)?</p>
+      <div class="options"><label><input type="radio" name="q0" value="0"> Clustering needs far more data</label>
+<label><input type="radio" name="q0" value="1"> Clustering has no labels to learn from — it only groups by similarity</label>
+<label><input type="radio" name="q0" value="2"> Clustering can&#x27;t be used on numbers</label>
+<label><input type="radio" name="q0" value="3"> Clustering always produces exactly 2 groups</label></div>
+      <button class="check" onclick="checkLevel(0)">Check</button>
+      <p class="feedback" id="feedback-0"></p>
+    </div>
+  </section>
+
+  <section class="level" id="level-1" data-state="locked">
+    <span class="level-tag">Level 2 / 3 &middot; How it actually works</span>
+    <span class="done-tag" id="done-1" style="display:none">Passed</span>
+    <h2>How it actually works</h2>
+    <p>The most common algorithm, <b>k-means</b>: (1) pick a number of clusters k, (2) drop k random &ldquo;center&rdquo; points into the data, (3) assign every point to its nearest center, (4) move each center to the average position of the points now assigned to it, (5) repeat 3&ndash;4 until the centers stop moving much. &ldquo;Distance&rdquo; is usually plain Euclidean distance once your features are on comparable scales &mdash; which is why you almost always standardize features first: a feature measured in the thousands would otherwise dominate one measured in single digits. Other common approaches: <b>hierarchical clustering</b> (build a tree of merges, useful when you don't want to commit to a fixed k upfront) and <b>DBSCAN</b> (groups by density, and naturally marks sparse points as noise instead of forcing them into a cluster).</p>
+    <div class="quiz">
+      <p class="question">Why do you usually scale/standardize your features before running k-means?</p>
+      <div class="options"><label><input type="radio" name="q1" value="0"> It makes the algorithm run in parallel</label>
+<label><input type="radio" name="q1" value="1"> Otherwise a large-magnitude feature dominates the distance calculation</label>
+<label><input type="radio" name="q1" value="2"> It guarantees the “correct” number of clusters</label>
+<label><input type="radio" name="q1" value="3"> k-means requires integer inputs</label></div>
+      <button class="check" onclick="checkLevel(1)">Check</button>
+      <p class="feedback" id="feedback-1"></p>
+    </div>
+  </section>
+
+  <section class="level" id="level-2" data-state="locked">
+    <span class="level-tag">Level 3 / 3 &middot; Where it bites</span>
+    <span class="done-tag" id="done-2" style="display:none">Passed</span>
+    <h2>Where it bites</h2>
+    <p>k-means has real blind spots: you have to choose k upfront (common fixes: the elbow method on within-cluster variance, or the silhouette score), it assumes clusters are roughly round and similarly sized, so it does badly on elongated or very different-sized groups, and a bad random center initialization can land it in a poor local optimum &mdash; which is why real implementations restart it several times with different seeds and keep the best run. It's also sensitive to outliers, since one far-off point pulls its assigned center away from everyone else. And because there's no ground truth, &ldquo;is this clustering good?&rdquo; is itself fuzzy &mdash; you lean on metrics like silhouette score, or whether the groups make sense to a domain expert, rather than an accuracy number.</p>
+    <div class="quiz">
+      <p class="question">Which of these is a genuine weakness of plain k-means?</p>
+      <div class="options"><label><input type="radio" name="q2" value="0"> It cannot be used on more than 2 features</label>
+<label><input type="radio" name="q2" value="1"> It always needs labeled training data</label>
+<label><input type="radio" name="q2" value="2"> It assumes roughly round, similarly-sized clusters</label>
+<label><input type="radio" name="q2" value="3"> It only ever works with exactly 2 clusters</label></div>
+      <button class="check" onclick="checkLevel(2)">Check</button>
+      <p class="feedback" id="feedback-2"></p>
+    </div>
+  </section>
+  <div class="mastered" id="mastered">Mastered &mdash; all 3 levels passed on 2027-01-01</div>
+</main>
+<footer>Self-contained page. No network calls, no tracking, nothing sent anywhere.</footer>
+<script>
+const ANSWERS = {"0": 1, "1": 1, "2": 2};
+const WHY = {"0": "clustering is unsupervised \u2014 there's no \u201ccorrect answer\u201d in the data to learn from, only similarity.", "1": "distance is computed across all features together, so one oversized feature would drown out the rest.", "2": "k-means partitions space by distance to a center, which favors round, evenly-sized blobs over elongated or uneven shapes."};
+const TOTAL = 3;
+
+function checkLevel(idx) {
+  const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
+  const fb = document.getElementById(`feedback-${idx}`);
+  if (!chosen) {
+    fb.textContent = "Pick one first.";
+    fb.className = "feedback wrong";
+    return;
+  }
+  const val = parseInt(chosen.value, 10);
+  if (val === ANSWERS[idx]) {
+    fb.textContent = "Right — " + WHY[idx];
+    fb.className = "feedback right";
+    document.getElementById(`done-${idx}`).style.display = "inline";
+    const next = document.getElementById(`level-${idx + 1}`);
+    if (next) {
+      next.dataset.state = "open";
+    } else {
+      document.getElementById("mastered").className = "mastered show";
+    }
+  } else {
+    fb.textContent = "Not quite — " + WHY[idx];
+    fb.className = "feedback wrong";
+  }
+}
+</script>
+</body>
+</html>

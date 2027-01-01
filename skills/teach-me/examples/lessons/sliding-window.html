@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach me: Sliding Window</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --card: #ffffff;
+  --ink: #1c1c1a;
+  --muted: #6b6b66;
+  --line: #e4e2dc;
+  --accent: #3a6b5c;
+  --accent-ink: #ffffff;
+  --wrong: #a23b2e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+}
+header {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 0.5rem;
+}
+header h1 { margin: 0 0 0.2rem; font-size: 1.7rem; }
+header .sub { color: var(--muted); font-size: 0.9rem; }
+main { max-width: 700px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+.level {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.2rem;
+  transition: opacity 0.2s ease;
+}
+.level[data-state="locked"] {
+  opacity: 0.45;
+  pointer-events: none;
+  filter: grayscale(0.3);
+}
+.level-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.level h2 { margin: 0 0 0.7rem; font-size: 1.15rem; }
+.level p { margin: 0 0 0.9rem; }
+.quiz {
+  border-top: 1px dashed var(--line);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+.question { font-weight: 600; margin-bottom: 0.7rem; }
+.options label {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.options label:hover { border-color: var(--accent); }
+.options input { margin-right: 0.5rem; }
+button.check {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 0.3rem;
+}
+button.check:hover { opacity: 0.9; }
+.feedback { margin-top: 0.7rem; font-size: 0.9rem; display: none; }
+.feedback.right { color: var(--accent); display: block; }
+.feedback.wrong { color: var(--wrong); display: block; }
+.done-tag {
+  float: right;
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.mastered {
+  text-align: center;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+  display: none;
+}
+.mastered.show { display: block; }
+a { color: var(--accent); }
+footer {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="sub"><a href="../index.html">&larr; all topics</a></div>
+  <h1>Sliding Window</h1>
+  <div class="sub">Generated 2027-01-01 &middot; one question per level, no penalty for a wrong guess</div>
+</header>
+<main>
+
+  <section class="level" id="level-0" data-state="open">
+    <span class="level-tag">Level 1 / 3 &middot; ELI5</span>
+    <span class="done-tag" id="done-0" style="display:none">Passed</span>
+    <h2>Sliding window, for a five-year-old</h2>
+    <p>Imagine reading a strip of numbers through a little cardboard window that only shows 3 numbers at a time. To check the next group of 3, you don't grab a new window and recount everything &mdash; you just slide the window one step right: drop the number that fell off the left edge, add the one now visible on the right. That's the whole trick behind &ldquo;sliding window&rdquo;: instead of re-scanning a chunk of data from scratch every time, you keep a running answer and just update it as the window moves, which is far faster when you're checking many overlapping chunks.</p>
+    <div class="quiz">
+      <p class="question">You&#x27;re checking every 3 consecutive numbers in a list for the largest sum. Why is sliding the window faster than checking each group of 3 separately?</p>
+      <div class="options"><label><input type="radio" name="q0" value="0"> It sorts the numbers first</label>
+<label><input type="radio" name="q0" value="1"> It reuses the previous group&#x27;s sum instead of adding 3 numbers again each time</label>
+<label><input type="radio" name="q0" value="2"> It only looks at every other number</label>
+<label><input type="radio" name="q0" value="3"> It uses recursion to skip steps</label></div>
+      <button class="check" onclick="checkLevel(0)">Check</button>
+      <p class="feedback" id="feedback-0"></p>
+    </div>
+  </section>
+
+  <section class="level" id="level-1" data-state="locked">
+    <span class="level-tag">Level 2 / 3 &middot; How it actually works</span>
+    <span class="done-tag" id="done-1" style="display:none">Passed</span>
+    <h2>How it actually works</h2>
+    <p>Keep two pointers (or one pointer plus a fixed width) marking the window's start and end, plus a running value you're tracking &mdash; a sum, a count, a max. <b>Fixed-size window</b>: slide right one element at a time, add what's entering, subtract what's leaving, update the running value &mdash; O(1) per step instead of O(k) for a window of size k:<br><code>window_sum = sum(nums[:k])<br>best = window_sum<br>for i in range(k, len(nums)):<br>&nbsp;&nbsp;window_sum += nums[i] - nums[i-k]<br>&nbsp;&nbsp;best = max(best, window_sum)</code><br><b>Variable-size window</b> (the usual interview flavor): grow the right edge until some condition breaks (sum too big, a duplicate shows up), then shrink from the left until it holds again, tracking the best window seen. Total work either way: O(n) instead of O(n&times;k).</p>
+    <div class="quiz">
+      <p class="question">In the variable-size version, when do you shrink the window from the left?</p>
+      <div class="options"><label><input type="radio" name="q1" value="0"> After every single step, no matter what</label>
+<label><input type="radio" name="q1" value="1"> Only once, right at the end</label>
+<label><input type="radio" name="q1" value="2"> Whenever the current window stops satisfying the condition you&#x27;re tracking</label>
+<label><input type="radio" name="q1" value="3"> Never — you only ever grow it</label></div>
+      <button class="check" onclick="checkLevel(1)">Check</button>
+      <p class="feedback" id="feedback-1"></p>
+    </div>
+  </section>
+
+  <section class="level" id="level-2" data-state="locked">
+    <span class="level-tag">Level 3 / 3 &middot; Where it bites</span>
+    <span class="done-tag" id="done-2" style="display:none">Passed</span>
+    <h2>Where it bites</h2>
+    <p>Sliding window only pays off when the condition you're tracking is <i>monotonic</i> in a useful way &mdash; growing the window only ever helps or only ever hurts, so a shrunk window never needs re-checking from scratch. If the relationship is chaotic (say, the product of a window that can contain zeros or negatives), shrinking and growing stop being cheap and the trick falls apart. It's also easy to get the invariant wrong &mdash; forgetting to update the running value when the left pointer moves, or shrinking one step too far. And it only beats brute force when windows <i>overlap</i>; checking disjoint chunks leaves nothing to reuse. The classic interview tell: &ldquo;contiguous subarray&rdquo; or &ldquo;substring&rdquo; plus &ldquo;at most/exactly K&rdquo; is very likely sliding window; &ldquo;any subset&rdquo; or &ldquo;any order&rdquo; usually isn't &mdash; there's no window to slide.</p>
+    <div class="quiz">
+      <p class="question">Which problem phrasing is the best match for sliding window?</p>
+      <div class="options"><label><input type="radio" name="q2" value="0"> Find any subset of the array that sums to a target</label>
+<label><input type="radio" name="q2" value="1"> Find the longest substring with at most 2 distinct characters</label>
+<label><input type="radio" name="q2" value="2"> Sort the array in ascending order</label>
+<label><input type="radio" name="q2" value="3"> Find all pairs that sum to a target, in any order</label></div>
+      <button class="check" onclick="checkLevel(2)">Check</button>
+      <p class="feedback" id="feedback-2"></p>
+    </div>
+  </section>
+  <div class="mastered" id="mastered">Mastered &mdash; all 3 levels passed on 2027-01-01</div>
+</main>
+<footer>Self-contained page. No network calls, no tracking, nothing sent anywhere.</footer>
+<script>
+const ANSWERS = {"0": 1, "1": 2, "2": 1};
+const WHY = {"0": "you carry the sum forward and just add/remove one element, instead of re-summing the whole window.", "1": "shrinking is a response to the window becoming invalid, not a fixed schedule.", "2": "\u201csubstring\u201d means contiguous, and \u201cat most 2\u201d is exactly the kind of condition a window grows/shrinks against."};
+const TOTAL = 3;
+
+function checkLevel(idx) {
+  const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
+  const fb = document.getElementById(`feedback-${idx}`);
+  if (!chosen) {
+    fb.textContent = "Pick one first.";
+    fb.className = "feedback wrong";
+    return;
+  }
+  const val = parseInt(chosen.value, 10);
+  if (val === ANSWERS[idx]) {
+    fb.textContent = "Right — " + WHY[idx];
+    fb.className = "feedback right";
+    document.getElementById(`done-${idx}`).style.display = "inline";
+    const next = document.getElementById(`level-${idx + 1}`);
+    if (next) {
+      next.dataset.state = "open";
+    } else {
+      document.getElementById("mastered").className = "mastered show";
+    }
+  } else {
+    fb.textContent = "Not quite — " + WHY[idx];
+    fb.className = "feedback wrong";
+  }
+}
+</script>
+</body>
+</html>

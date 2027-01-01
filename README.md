@@ -13,13 +13,14 @@ Or copy the files yourself:
 ```sh
 git clone https://github.com/AbdullahAljelamneh/potatoe
 mkdir -p ~/.claude/skills
-cp -r potatoe/skills/potatoe potatoe/skills/senior-potato ~/.claude/skills/
+cp -r potatoe/skills/potatoe potatoe/skills/senior-potato potatoe/skills/teach-me ~/.claude/skills/
 ```
 
 ## Use
 
 ```
 /potatoe add pagination to the users list
+/teach-me sliding window
 ```
 
 Several agents use more tokens than one, so for small edits just ask Claude directly.
@@ -102,6 +103,16 @@ Type `skip` and a worker writes it instead.
 4. **Close:** one reusable takeaway, and a private progress log on your machine. The next session starts one level lower, since people forget.
 
 It never commits or pushes. Don't want it? Leave it out when you install, and `/potatoe` skips that step.
+
+## Teach me: turn a confusing topic into a page you keep
+
+`teach-me` is for the things you keep re-Googling and still don't quite get (sliding window, clustering, whatever). `/teach-me <topic>` writes you a short lesson page - no server, no API key, no extra cost beyond the conversation, since Claude writes the explanations and quiz itself.
+
+1. **Three levels, one page:** ELI5 -> how it actually works -> where it bites. Each level is short on purpose.
+2. **One question per level.** Answer it right in the page to unlock the next level; answer wrong and it just shows you why, no penalty.
+3. **A local dashboard:** every topic you've run lives in `~/.claude/teach-me/index.html`, most recent first, so you can see what you've covered without digging through chat history.
+
+Everything lives at `~/.claude/teach-me/` on your machine - nothing is hosted or pushed anywhere. Two seeded examples (`sliding-window`, `clustering`) are in [`skills/teach-me/examples/`](skills/teach-me/examples/index.html) - download that folder and open `index.html` to try it before running it yourself.
 
 ## License
 
